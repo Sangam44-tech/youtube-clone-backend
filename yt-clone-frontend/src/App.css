@@ -40,3 +40,72 @@
 .read-the-docs {
   color: #888;
 }
+.read-the-docs:hover {
+  color: #000;
+}
+header {
+  display: flex;
+  align-items: center;
+  background-color: #181818;
+  padding: 0 20px;
+  height: 64px;
+  color: white;
+  width: 100vw;  /* full width */
+  box-sizing: border-box;
+  position: fixed; /* stick to top */
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+}
+/* Left section inside header */
+header > div:first-child {
+  display: flex;
+  align-items: center;
+  margin-right: 24px;
+}
+
+/* Styles for the logo text inside header */
+header > div:first-child span {
+  font-weight: bold;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+
+header > div:first-child span span {
+  color: #ff0000;
+  margin-right: 7px;
+  font-size: 1.5em;
+}
+
+/* Search form inside header */
+form {
+  flex: 1;
+  max-width: 550px;
+  display: flex;
+}
+
+form input[type="text"] {
+  flex: 1;
+  background-color: #222;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  border-radius: 4px 0 0 4px;
+}
+
+form button {
+  background-color: #333;
+  border: none;
+  padding: 0 12px;
+  border-radius: 0 4px 4px 0;
+  color: white;
+  cursor: pointer;
+}
+
+/* Profile icon container */
+header > div:last-child {
+  margin-left: 24px;
+}
