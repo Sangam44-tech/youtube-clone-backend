@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .info {
+            background-color: #e9f7ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .timestamp {
+            font-weight: bold;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Docker Deployment Test</h1>
+        <div class="info">
+            <p>This page is used to test Docker deployment.</p>
+            <p>If you can see this page, your Docker container is running correctly!</p>
+            <p class="timestamp">Loaded at: <span id="timestamp"></span></p>
+        </div>
+
+        <h2>Container Information</h2>
+        <div class="info">
+            <p><strong>Container ID:</strong> <span id="container-id">Loading...</span></p>
+            <p><strong>Hostname:</strong> <span id="hostname">Loading...</span></p>
+            <p><strong>Timestamp:</strong> <span id="full-timestamp">Loading...</span></p>
+        </div>
+
+        <h2>Environment Test</h2>
+        <div class="info">
+            <p>This container is successfully running and serving content.</p>
+            <p>All systems operational!</p>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleTimeString();
+        document.getElementById('full-timestamp').textContent = new Date().toISOString();
+
+        // Try to get container info (may not work in all environments)
+        try {
+            document.getElementById('hostname').textContent = window.location.hostname || 'unknown';
+        } catch(e) {
+            document.getElementById('hostname').textContent = 'unavailable';
+        }
+
+        // Try to get container ID from environment (if available)
+        try {
+            const containerId = process.env.HOSTNAME || 'unknown';
+            document.getElementById('container-id').textContent = containerId;
+        } catch(e) {
+            document.getElementById('container-id').textContent = 'unavailable (browser env)';
+        }
+    </script>
+</body>
+</html>
